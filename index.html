@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Choose the Right Option 💘</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffe6ef, #ffc3d4);
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h2 {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-weight: normal;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .button-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .name-button {
+      position: absolute;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 20px;
+      background: #ff5c8a;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+      font-size: 16px;
+    }
+
+    .name-button:hover {
+      transform: scale(1.1);
+    }
+
+    .penalty {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      text-align: center;
+      font-size: 15px;
+      color: #ff3366;
+      animation: shake 0.4s;
+      z-index: 2;
+    }
+
+    .hidden { display: none; }
+
+    .final {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.96);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 22px;
+      z-index: 10;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Fireworks */
+    .spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: explode 1s ease-out forwards;
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h2>choose the right option</h2>
+
+<div class="button-container">
+  <!-- Buttons floating around -->
+  <button class="name-button" style="top: 20%; left: 15%;" onclick="wrongPick()">Emily</button>
+  <button class="name-button" style="top: 35%; left: 60%;" onclick="wrongPick()">Jessica</button>
+  <button class="name-button" style="top: 50%; left: 25%;" onclick="wrongPick()">Olivia</button>
+  <button class="name-button" style="top: 65%; left: 70%;" onclick="wrongPick()">Sophia</button>
+  <button class="name-button" style="top: 45%; left: 45%;" onclick="rightPick(this)">Sarah</button>
+
+  <div id="penalty" class="penalty hidden"></div>
+</div>
+
+<div id="final" class="final hidden">
+  🎉✨  
+  <br><br>
+  yay! she’s your little yeye  
+  <br>
+  let me be your only one forever  
+  <br><br>
+  🤍♾️
+</div>
+
+<script>
+  const penalties = [
+    "❌ wrong option… try again 😏",
+    "❌ nah… not her",
+    "❌ incorrect… look closer 👀",
+    "❌ absolutely not"
+  ];
+
+  function wrongPick() {
+    const p = document.getElementById("penalty");
+    p.classList.remove("hidden");
+    p.textContent = penalties[Math.floor(Math.random() * penalties.length)];
+  }
+
+  function rightPick(button) {
+    // Fireworks centered on button
+    const rect = button.getBoundingClientRect();
+    fireworks(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+    setTimeout(() => {
+      document.getElementById("final").classList.remove("hidden");
+    }, 400);
+  }
+
+  function fireworks(x, y) {
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      s.style.background =
+        ["#ff5c8a", "#ffc3d4", "#ff99aa", "#ffd1dc"][Math.floor(Math.random() * 4)];
+      s.style.setProperty("--x", (Math.random() * 240 - 120) + "px");
+      s.style.setProperty("--y", (Math.random() * 240 - 120) + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1000);
+    }
+  }
+</script>
+
+</body>
+</html>
+
